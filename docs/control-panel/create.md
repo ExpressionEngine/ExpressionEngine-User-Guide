@@ -37,7 +37,7 @@ If you do not specify a "URL Title", one will automatically be created for you b
 
 When editing an existing entry, select **Update URL title** next to the editable **URL Title** field to replace its value with one generated from the current Title. Save the entry to apply the change.
 
-Generated URL titles use the [URL title separator](control-panel/settings/urls.md#url-title-separator) in **Settings > URL and Path Settings**.
+NOTE: **Note:** The [URL title separator](control-panel/settings/urls.md#url-title-separator) in **Settings > URL and Path Settings** determines whether generated URL titles use dashes or underscores between words.
 
 ### Entry Fields
 
