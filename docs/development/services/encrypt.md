@@ -30,7 +30,7 @@ $token = ee('Encrypt')->encodeAuthenticated($metadata, 'my_addon:edit_entry');
 
 Render the token in the form.
 
-```php
+```html
 <input type="hidden" name="meta" value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
 ```
 
@@ -49,7 +49,7 @@ if ($payload === false) {
 $metadata = json_decode($payload, true);
 ```
 
-Continue to validate the submitted data, check the member's permissions, and apply the normal CSRF checks for the form.
+The Encrypt service does not enforce token expiry or bind tokens to a member or session. If you need those limits, validate them when processing the token. Continue to validate the submitted data, check the member's permissions, and apply the normal CSRF checks for the form.
 
 ### Sign and verify data
 
@@ -78,7 +78,7 @@ Takes an encrypted string and key and decrypts it.
 
 | Parameter | Type     | Description                                                |
 | --------- | -------- | ---------------------------------------------------------- |
-| \$string  | `String` | The encrypted string                                       |
+| \$data    | `String` | The encrypted string                                       |
 | \$key     | `String` | The encryption key, if not defined we'll use a default key |
 | Returns   | `String` | The decrypted string on success or FALSE on failure        |
 
@@ -98,7 +98,7 @@ Decodes an encoded string by first base64 decoding it, then passing the string o
 
 | Parameter | Type     | Description                                                |
 | --------- | -------- | ---------------------------------------------------------- |
-| \$string  | `String` | A base64 encoded encrypted string                          |
+| \$data    | `String` | A base64 encoded encrypted string                          |
 | \$key     | `String` | The encryption key, if not defined we'll use a default key |
 | Returns   | `String` | The plaintext string                                       |
 
@@ -106,23 +106,23 @@ Decodes an encoded string by first base64 decoding it, then passing the string o
 
 Encrypts a string, authenticates it for the supplied purpose, and returns a versioned, Base64-encoded token.
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| \$string | `String` | Plaintext to protect. |
-| \$purpose | `String` | Identifier for the context in which this token will be used. |
-| \$key | `String` | Optional encryption key. An empty value uses the default key. |
-| Returns | `String` | The token. |
+| Parameter | Type     | Description                                                      |
+| --------- | -------- | ---------------------------------------------------------------- |
+| \$string  | `String` | Plaintext to protect                                             |
+| \$purpose | `String` | Identifier for the context in which this token will be used      |
+| \$key     | `String` | Optional encryption key; an empty value uses the default key     |
+| Returns   | `String` | The token                                                        |
 
 ### `decodeAuthenticated($token, $purpose, $key = '')`
 
 Verifies an authenticated token for the supplied purpose and key before decrypting it.
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| \$token | `String` | Token from `encodeAuthenticated()`. |
-| \$purpose | `String` | The purpose used to create the token. |
-| \$key | `String` | The same optional key used to create the token. |
-| Returns | `String` or `False` | Decrypted plaintext or `false` if verification or decryption fails. |
+| Parameter | Type                | Description                                                        |
+| --------- | ------------------- | ------------------------------------------------------------------ |
+| \$token   | `String`            | Token from `encodeAuthenticated()`                                 |
+| \$purpose | `String`            | The purpose used to create the token                               |
+| \$key     | `String`            | The same optional key used to create the token                     |
+| Returns   | `String` or `False` | Decrypted plaintext or `FALSE` if verification or decryption fails |
 
 ### `sign($data, $key = NULL, $algo = 'md5')`
 
@@ -139,10 +139,10 @@ Creates a signed hash value using hash_hmac()
 
 Verify the signed data hash
 
-| Parameter     | Type     | Description                                                            |
-| ------------- | -------- | ---------------------------------------------------------------------- |
-| \$data        | `String` | Current content                                                        |
-| \$signed_data | `String` | Hashed content to compare to                                           |
-| \$key         | `String` | The secret key, if not defined we'll use a default key                 |
-| \$algo        | `String` | Hashing algorithm, defaults to md5                                     |
-| Returns       | `Bool`   | TRUE if the signed data is verified, FALSE if not, NULL if there is no |
+| Parameter     | Type             | Description                                                                 |
+| ------------- | ---------------- | --------------------------------------------------------------------------- |
+| \$data        | `String`         | Current content                                                             |
+| \$signed_data | `String`         | Hashed content to compare to                                                |
+| \$key         | `String`         | The secret key, if not defined we'll use a default key                      |
+| \$algo        | `String`         | Hashing algorithm, defaults to md5                                          |
+| Returns       | `Bool` or `Null` | TRUE if the signed data is verified, FALSE if not, NULL if there is no data |

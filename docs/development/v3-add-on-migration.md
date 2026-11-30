@@ -343,14 +343,13 @@ See [CP/Modal Service](development/services/modal.md) for full documentation.
 
 #### External Links
 
-Mark external Control Panel links with `rel="external"`. ExpressionEngine sets the target to `_blank` and adds `noopener noreferrer`, so the browser opens the link in a new tab or window.
+In ExpressionEngine 7.6 and later, mark external Control Panel links with `rel="external"`. ExpressionEngine sets the target to `_blank` and adds `noopener noreferrer`, so the browser opens the link in a new tab or window.
 
 ```html
 <a href="https://example.com/docs" rel="external">Read the documentation</a>
 ```
 
-Use [`Cp::masked_url()`](development/legacy/libraries/cp.md#masking-the-control-panel-url-in-links) when generating a masked URL to keep the Control Panel URL out of the destination's referrer logs.
-
+Because `noreferrer` is applied, the destination does not receive the Control Panel URL as a referrer. [`Cp::masked_url()`](development/legacy/libraries/cp.md#masking-the-control-panel-url-in-links) is still available if you also want to route the link through the site's redirect page.
 
 #### Internal Links
 

@@ -133,11 +133,11 @@ This will load from the current package's `javascript` directory:
 | \$url     | `String` | URL to mask    |
 | Returns   | `String` | The masked URL |
 
-When creating external links in the users Control Panel, the system folder should not show in server referral logs:
+Use this method to route an external link through the site's redirect page:
 
     ee()->cp->masked_url('https://example.com');
 
-Creates the a the following link: `https://example.com?URL=https://example.com`
+For a site whose index URL is `https://example.com/index.php`, this returns `https://example.com/index.php?URL=https%3A%2F%2Fexample.com`.
 
 ## Allowed Group
 
