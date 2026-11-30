@@ -74,13 +74,13 @@ Example:
 
 ### `entities_to_ascii($str[, $all = TRUE])`
 
-| Parameter | Type     | Description                                               |
-| --------- | -------- | --------------------------------------------------------- |
-| \$str     | `String` | Input string                                              |
-| \$all     | `Bool`   | Whether to convert unsafe entities as well                |
-| Returns   | `String` | A string with HTML entities converted to ASCII characters |
+| Parameter | Type     | Description                                                          |
+| --------- | -------- | -------------------------------------------------------------------- |
+| \$str     | `String` | Input string                                                         |
+| \$all     | `Bool`   | Whether to decode the common named entities handled by this function |
+| Returns   | `String` | The string with decoded character references                         |
 
-This function does the opposite of `ascii_to_entities()`. It turns character entities back into ASCII.
+This function decodes decimal character references to UTF-8. In ExpressionEngine 7.6 and later, it also handles characters outside the Basic Multilingual Plane and leaves references to invalid Unicode scalar values as written. With `$all` enabled, it also decodes `&amp;`, `&lt;`, `&gt;`, `&quot;`, and `&apos;`. Hexadecimal references such as `&#x1F600;` and other named entities such as `&nbsp;` are left unchanged.
 
 ### `convert_accented_characters($str)`
 

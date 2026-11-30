@@ -48,6 +48,8 @@ Namespacing gives you granular control over which items in your cache should be 
 
 NOTE: **Note:** When flushing a namespace, the key must end with the namespace separator (`/`) so the Cache class knows to clear a namespace instead of trying to delete a key with the name of your namespace.
 
+In ExpressionEngine 7.6 and later, the file cache driver reserves `.` and `..` as path segments and rejects keys containing either as a complete segment. For these keys, `save()`, `get()`, `delete()`, and `get_metadata()` return `FALSE` without an error or log entry. A rejected `get()` therefore has the same return value as a cache miss. Use named segments such as `/myaddon/entries/239`.
+
 ## Scoping
 
 Items stored in the cache by default are scoped to the site currently saving or retrieving from the cache. This prevents cache keys from colliding when the same keys are used in [multiple sites](msm/overview.md) in the same ExpressionEngine install.
@@ -130,11 +132,11 @@ Returns information about items stored in the cache under the current caching dr
 
 ### `get_metadata($key[, $scope = Cache::LOCAL_SCOPE])`
 
-| Parameter | Type     | Description                                                                                                                                                                                                                            |
-| --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| \$key     | `String` | Key name of item in the cache                                                                                                                                                                                                          |
-| \$scope   | `Const`  | `Cache::LOCAL_SCOPE` or `Cache::GLOBAL_SCOPE` for local or global scoping of the cache item                                                                                                                                            |
-| Returns   | `Array`  | Array of information about requested item; an `expire` key will specify the Unix timestamp in which the cache item will expire, the `mtime` key is the time the cache was created, and the `data` key holds the data of the cache item |
+| Parameter | Type               | Description                                                                                                                                                                                           |
+| --------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \$key     | `String`           | Key name of item in the cache                                                                                                                                                                         |
+| \$scope   | `Const`            | `Cache::LOCAL_SCOPE` or `Cache::GLOBAL_SCOPE` for local or global scoping of the cache item                                                                                                           |
+| Returns   | `Array` or `False` | Metadata for the requested item, or `FALSE` if unavailable; `expire` is the Unix expiration timestamp, `mtime` is the creation time, and `data` holds the cached value                                |
 
 Returns metadata about a particular item in the cache:
 
